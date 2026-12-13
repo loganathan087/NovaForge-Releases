@@ -1,6 +1,6 @@
 # NovaForge for Windows
 
-**Vanakkam! Namma team Tamil Nadu-lendhu.** Welcome to NovaForge.
+**Vanakkam! Namma team Tamil Nadu la irundhu!** Welcome to NovaForge.
 
 NovaForge is a portable Windows launcher that helps you find, install, and manage compatible community builds. Bring your own copy of the game.
 
