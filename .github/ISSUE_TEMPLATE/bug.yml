@@ -1,0 +1,28 @@
+name: Bug report
+description: Report a problem with the NovaForge Windows launcher.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Vanakkam! Thanks for reporting a bug. GitHub issues are public. Remove tokens, account details, and personal file paths from logs or screenshots before sharing them.
+  - type: input
+    id: version
+    attributes:
+      label: NovaForge version
+      placeholder: Enter the version shown in NovaForge
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      placeholder: Windows 11 24H2
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What did you do and what happened?
+      description: Include the steps, what you expected, and any error message. Mention the build and GPU if relevant.
+    validations:
+      required: true

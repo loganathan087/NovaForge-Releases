@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Setup help on Discord
+    url: https://discord.gg/a5KYRFWHeX
+    about: Ask a question or get help getting started.
+  - name: Private security report
+    url: https://github.com/loganathan087/NovaForge-Releases/security/advisories/new
+    about: Report a suspected security issue privately.
