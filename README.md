@@ -2,7 +2,7 @@
 
 **Vanakkam! Namma team Tamil Nadu la irundhu!** Welcome to NovaForge.
 
-NovaForge is a portable Windows launcher that helps you find, install, and manage compatible community builds. Bring your own copy of the game.
+NovaForge is an independent Windows launcher for compatible GTA VI community builds. Use it to find, install, and manage builds with your own copy of the game.
 
 ## Download and run
 
