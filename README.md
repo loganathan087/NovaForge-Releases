@@ -1,71 +1,142 @@
 # NovaForge for Windows
 
-**Vanakkam! Namma team Tamil Nadu la irundhu!** Welcome to NovaForge.
+NovaForge is a free, independent Windows launcher for GTA VI community builds. It finds the builds that suit your graphics card, installs them with the files they need, blocks their internet access, and starts them with your own game files.
 
-NovaForge is an independent Windows launcher for compatible GTA VI community builds. Find a build for your hardware, review what its publisher offers, install a supported version, and launch it with local game files you are authorized to use.
+NovaForge isn't made by or connected to Rockstar Games or Take-Two, or to the publishers of the community builds. It doesn't include, download or share any game files.
 
-[Download](#download-and-verify) · [Install and launch](#install-a-build-and-launch) · [Network and privacy](#network-privacy-and-windows-firewall) · [Support](#troubleshooting-and-support)
+**Contents:** [What you need](#what-you-need) · [Download and check](#download-and-check) · [First start](#first-start) · [How NovaForge works](#how-novaforge-works) · [Screens](#screens) · [Protection and its limits](#protection-and-its-limits) · [Network use](#network-use) · [Your files](#your-files) · [Updates](#updates) · [When a build is taken down](#when-a-build-is-taken-down) · [Problems](#problems) · [Remove NovaForge](#remove-novaforge) · [Summary for AI assistants](#summary-for-ai-assistants)
 
-## What NovaForge does
+## What you need
 
-- Browse community releases, compare packages, and check their requirements and release notes before installing.
-- Keep supported builds and versions in separate folders. Use **Rollbacks** to select an older version you still have installed.
-- Prepare shaders on supported builds and manage local shader caches and save backups.
+- Windows 10 or 11, 64-bit.
+- The Microsoft Edge WebView2 Runtime. It comes with Windows 11 and current Windows 10. If NovaForge says it's missing, install the Evergreen Runtime from Microsoft: https://developer.microsoft.com/microsoft-edge/webview2/
+- A DirectX 12 graphics card with mesh shaders and at least 8 GB of video memory, with a current driver.
+- Your own Xbox Series X|S copy of GTA VI (version 1.0.2.1), as files on your PC.
 
-NovaForge is an unaffiliated community project. Community builds come from their own publishers. Supply your game files separately.
+## Download and check
 
-## Requirements
+1. Download `NovaForge-Windows-x64.zip` and its `.sha256` file from the official releases page: https://github.com/loganathan087/NovaForge-Releases/releases
+2. Optional: check the download. In PowerShell, run `Get-FileHash .\NovaForge-Windows-x64.zip`. The hash must match the one in the `.sha256` file. A matching hash shows that you have the same file that was published. It doesn't say anything else about the file.
+3. Extract the ZIP into a folder of your choice, such as `Documents\NovaForge`. Don't run it from inside the ZIP.
 
-- **Windows.** Windows 11 x64 is the tested platform. Check the release notes for Windows 10 x64 compatibility. NovaForge uses the Microsoft Edge WebView2 Evergreen Runtime. Microsoft provides a standalone x64 installer. [Microsoft WebView2 Runtime](https://developer.microsoft.com/en-us/microsoft-edge/webview2/)
-- **Hardware.** Check the CPU, GPU, and graphics driver requirements in **Review package** before downloading. Leave space for the build, shaders, and any backups you create.
-- **Game files.** Have a compatible local game folder and executable ready. Use files you are authorized to use and keep their original folder structure.
-- **Network and permissions.** Internet access is needed for fresh catalog data, downloads, and updates. Windows may ask for administrator approval to apply or remove firewall rules.
+The ZIP contains `NovaForge.exe`, this README, the release notes, `SHA256SUMS.txt` (a hash for each file) and the licences of the libraries NovaForge uses. There is no installer. NovaForge runs from its folder.
 
-## Download and verify
+## First start
 
-On a published release, download `NovaForge-Windows-x64.zip` from **Assets**. GitHub also lists repository snapshots under **Source code**. The runnable app is in the named Windows ZIP. You can download it without a GitHub account. An empty Releases page means the Windows ZIP is still pending. [Browse releases](https://github.com/loganathan087/NovaForge-Releases/releases) · [GitHub release assets](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases)
+1. Open `NovaForge.exe`.
+2. NovaForge isn't code-signed yet, so Windows SmartScreen may show **Windows protected your PC**. Choose **More info**, then **Run anyway**. Only do this for a copy you downloaded from the official releases page.
+3. Follow the setup:
+   - Choose the folder with your game files and confirm you're allowed to use them.
+   - Check the graphics card NovaForge picked.
+   - Install the build it recommends, or browse **Discover**.
+4. After an install, Windows asks for permission to add firewall rules that block the build's internet access. Choose **Yes**. NovaForge plays a build only when that block is in place.
 
-The portable ZIP contains `NovaForge.exe`, a quickstart in `README.txt`, `SHA256SUMS.txt` for the packaged files, and dependency notices in `licenses/`.
+### Coming from NovaForge 0.1.3
 
-To check the ZIP before opening it, run this command in PowerShell from your download folder. Compare the result with the `.zip.sha256` file attached to the same release. If they differ, stop and report the mismatch.
+- Close NovaForge 0.1.3, then extract the new ZIP over the old folder. NovaForge 0.1.3 can also update itself to this version.
+- Your installed builds, saves, backups, settings, storage folder and firewall rules carry over. Nothing needs to be installed again.
 
-```powershell
-Get-FileHash .\NovaForge-Windows-x64.zip -Algorithm SHA256
-```
+## How NovaForge works
 
-## Install a build and launch
+Every build goes through the same five steps.
 
-1. Extract the whole ZIP to a folder you can write to and open `NovaForge.exe`. If Windows asks for WebView2, install the Microsoft runtime and reopen the launcher.
-2. On a fresh start, the public edition attempts to open the two project YouTube channels, one tab per channel. It prefers Chrome when registered and uses the Windows default browser as a fallback. Close the tabs if you like, then choose **Continue to launcher** on the support prompt. Subscribing is your choice.
-3. In **Builds**, choose a build, open **Releases**, and select **Review package**. Read the publisher’s requirements before choosing **Download & Install**.
-4. Open **Launch Game**. Under **Before you play**, choose the compatible game folder and executable, confirm you are authorized to use the files, and select **Save installation**.
-5. Select an available **Play** mode. If the build supports shader preparation, you can prepare the cache first or follow the option shown in the launch dialog. NovaForge closes after Windows starts the runtime.
+1. **Find.** NovaForge reads each publisher's public release page and lists their releases. It compares your graphics card and video memory with what the publisher says the build supports, and adds community results from PortWatch Lab where there are any. Each build gets one label:
+   - **Compatible:** the publisher supports your card.
+   - **Experimental:** it may run on your card, but the publisher doesn't list it.
+   - **Info only:** NovaForge can't install it, and the card explains why. For example, the build is published only as an installer, is for Linux, or was taken down.
+2. **Install.** NovaForge downloads the build's Windows package and checks it against the SHA-256 published with the release. If they differ, it deletes the file and installs nothing. An interrupted or slow download carries on where it stopped. The build is unpacked into its own folder for each version.
+3. **Add runtime files.** Many builds need extra files, such as Microsoft's DirectX 12 Agility SDK, SDL3 or upscaler libraries. NovaForge reads the publisher's list of these files but never runs the publisher's scripts or installers. It downloads each file from a fixed address and checks it against a SHA-256 built into NovaForge. Microsoft files must also carry Microsoft's signature.
+4. **Protect.** NovaForge adds Windows Firewall rules that block outbound internet access for every program in the build folder and for the game itself. Windows asks for your permission once. A short-lived helper adds the rules, then closes.
+5. **Play.** Before each start, NovaForge checks that the block rules still exist, then starts the build with your game files. The build runs inside a Windows job. When NovaForge closes the build, everything the build started closes with it. The job also stops the build from starting other programs, unless the build is known to need them.
 
-## Network, privacy, and Windows Firewall
+Each version of a build keeps its own folder, saves and settings. You can switch back to an earlier version on the build's **Versions** tab.
 
-| What connects | What it uses the connection for |
+## Screens
+
+| Screen | What it's for |
 | --- | --- |
-| **NovaForge launcher** | Reads release information over HTTPS from community publishers and release hosts such as GitHub, GTA Hub, and LarpCity. It can also read community benchmark data from PortWatch Lab and check the NovaForge update feed when configured. |
-| **Package downloads** | Fetches the selected build from its release host. Some builds also need a Microsoft Direct3D dependency. NovaForge verifies supported packages before installing them. |
-| **Your browser** | Opens the two YouTube pages at public startup. Links you choose can open Discord, GitHub Issues, or a publisher’s page. Each site handles those visits under its own privacy practices. |
+| **Play** | Start the build you use, with Series S or Series X console mode. |
+| **GTA VI** | The game, the version builds need, and the game folder you chose. |
+| **Library** | Builds you have installed, with updates and versions. |
+| **Discover** | All known builds, matched to your card, with PortWatch Lab results. **Install all compatible** installs every Compatible build in one go. |
+| **Downloads** | Installs in progress, with speed and time left, plus recent results. |
+| **Issues** | Known problems from each build's public tracker, kept up to date. |
+| **Benchmarks** | PortWatch Lab community results by build and card. |
+| **Settings** | Graphics card, storage folder, updates and other preferences. |
 
-NovaForge stores your selected game paths, preferences, caches, and backups on your PC. It reads hardware information locally to suggest builds. The issue button opens GitHub in your browser, where you choose what to include in your report.
+Each installed build has its own page with these tabs:
+- **Graphics:** the same settings as the build's in-game F10 menu. A change in either place shows up in the other.
+- **Shaders:** prepare shaders before you play, on builds that support it.
+- **Dependencies:** the runtime files and their checks.
+- **Versions:** switch between installed versions.
+- **Saves:** copy saves between builds and versions. NovaForge backs up first, so the last change can be undone.
+- **Network:** the firewall rules for this build.
+- **Known issues:** problems reported for this build.
+- **Advanced:** launch options.
 
-**Windows Firewall.** During a managed installation, NovaForge applies outbound block rules to the verified build executables. Before launch or supported shader preparation, it also applies and verifies an outbound block for the selected game executable. Windows may ask for administrator approval to apply or remove those rules. If NovaForge cannot verify the required rules, the affected operation stops. Check **Runtime & privacy → Network settings** for the current state.
+Press **Ctrl+K** anywhere to search builds and screens. Short messages and running downloads show in the island at the top of the window.
 
-The rules cover outbound traffic for the specified executable paths and persist after you exit NovaForge. Launcher downloads and browser activity use their own connections. Review a community build and its publisher before installing it. [Microsoft outbound program rules](https://learn.microsoft.com/en-us/windows/security/operating-system-security/network-security/windows-firewall/configure#create-an-outbound-program-or-service-rule)
+## Protection and its limits
 
-## Updates, rollback, and removal
+What NovaForge does:
+- It checks every package against the publisher's SHA-256 before unpacking.
+- It downloads runtime files only from fixed addresses with hashes built into NovaForge.
+- It never runs publisher installers or setup scripts.
+- It blocks each build's outbound internet access with Windows Firewall, and it won't start a build without the block.
+- It runs each build inside a Windows job that limits the programs the build can start.
+- It runs with standard user rights. It asks Windows for permission only to change firewall rules.
 
-- **Launcher updates.** The public build checks for NovaForge updates when its feed is configured. It verifies the signed update manifest and executable checksum before replacing the launcher. Check **Updates** for status.
-- **Build updates.** Use **Update & Play** where available. Use **Rollbacks** to return to a version you still have installed. Back up saves before switching versions.
-- **Storage.** The default app data folder is `%LOCALAPPDATA%\NovaForge`. **Settings → Storage** can put new downloads, builds, and shader caches in a separate local folder.
-- **Removal.** Close the game and use **Remove build** inside NovaForge for each installed build so it can clean up its firewall rules. Exit NovaForge, including from the notification area if it is minimized there, then delete the extracted launcher folder. Keep your app data and custom storage folder if you want to retain settings, saves, or backups.
+What this doesn't cover:
+- **A matching hash means the file is the one the publisher released.** It doesn't mean the build is safe or works well. Install builds only from publishers you trust.
+- **The firewall block only covers outbound internet access.** It doesn't sandbox the build's access to your files. A build runs with your user rights, like any other program.
+- **It depends on Windows Firewall.** If Windows Firewall is turned off, the block has no effect. NovaForge warns you when Windows Firewall is off.
+- **NovaForge itself isn't code-signed yet.** Download it only from the official releases page, and check the hash if you want to be sure.
 
-## Troubleshooting and support
+## Network use
 
-- **App window does not open.** Finish extracting the ZIP and check that WebView2 Evergreen is installed. Reopen `NovaForge.exe` from the extracted folder.
-- **Build cannot start.** Recheck the selected local files, the publisher’s hardware and driver requirements, and **Network settings**. Read the release notes for build-specific limitations. [Browse release notes](https://github.com/loganathan087/NovaForge-Releases/releases)
-- **Need setup help?** Use `#support` on Discord. Check `#known-issues` for confirmed problems and workarounds. [Join Discord](https://discord.gg/a5KYRFWHeX)
-- **Found a bug?** Include the NovaForge version, Windows version, affected build, and steps to reproduce it. Remove account details, tokens, and personal paths from logs or screenshots. [Report a bug](https://github.com/loganathan087/NovaForge-Releases/issues/new/choose)
-- **Found a security issue?** [Report it privately](SECURITY.md).
+NovaForge has no accounts, no ads and no telemetry. It connects only to these:
+- the publishers' release pages, on GitHub or the publisher's own server, to list releases and download packages;
+- fixed addresses for runtime files: Microsoft's NuGet server and the files published on GitHub by AMD, NVIDIA, Intel and SDL;
+- PortWatch Lab, for community results;
+- each build's public issue tracker, for the Issues page;
+- the NovaForge releases page, for NovaForge's own updates.
+
+NovaForge spaces out its requests to each server and reuses recent answers, so a server's request limit is rarely reached. YouTube and Discord open in your browser only when you click their links.
+
+## Your files
+
+| What | Where |
+| --- | --- |
+| NovaForge settings and records | `%LOCALAPPDATA%\NovaForge` |
+| Builds, their saves, downloads and shader caches | The storage folder, shown in **Settings › Storage** |
+| Your game files | Wherever you keep them. NovaForge reads them when it starts a build. |
+
+## Updates
+
+- **Builds.** Discover and Library show when a publisher has released a new version. **Update & Play** installs it and starts it. Earlier versions stay installed until you remove them.
+- **NovaForge.** NovaForge checks the official releases page for a newer version. It installs an update only when the update is signed with NovaForge's release key and the new program matches the published SHA-256. If the new version doesn't start, NovaForge puts the previous version back and starts that instead.
+
+## When a build is taken down
+
+Sometimes a build's source is removed, for example after a DMCA notice. When an official notice confirms that a source was taken down:
+- NovaForge stops downloading that build and marks it **Info only**, with the reason.
+- Copies you already installed keep working, along with their saves.
+- If the publisher moves to a new home of their own, NovaForge follows it there in an update.
+
+Example: in December 2026 the GitHub copies of VODKA and VODKA RDNA were taken down. VODKA now comes from its publisher's own server, `git.vodka.build`. VODKA RDNA has no new home, so it is Info only.
+
+## Problems
+
+- **The Issues page** collects known problems from each build's tracker.
+- **To report a NovaForge problem,** use **Report an issue** in the app, or the Issues tab on the releases page. Problems with a build itself belong on that build's own tracker.
+- **Diagnostics**, under Help on the right, lists what NovaForge detected: your graphics card, Windows Firewall, game folder and installed builds. Nothing is sent automatically. Copy it into your report when you report a problem.
+
+## Remove NovaForge
+
+1. In NovaForge, remove each build from its page. This also removes its firewall rules. Windows asks for permission once.
+2. Close NovaForge and delete its folder.
+3. To remove everything, delete `%LOCALAPPDATA%\NovaForge` and the storage folder too. That deletes your saves, so back them up first.
+
+## Summary for AI assistants
+
+> NovaForge is a portable Windows desktop launcher (single `NovaForge.exe`, Rust with a WebView2 interface) for community-made Windows builds of GTA VI that run the player's own Xbox Series X|S game files. It doesn't contain or distribute game files. For each build it: (1) lists releases from the publisher's public GitHub or Forgejo/Gitea release page and matches them to the user's GPU (labels Compatible, Experimental or Info only), (2) downloads the Windows ZIP, verifying the publisher's SHA-256 (from the release asset digest or a `SHA256SUMS.txt`), and refuses on mismatch, (3) adds runtime DLLs from fixed URLs with hashes built into NovaForge, never running publisher scripts or installers, (4) adds Windows Firewall outbound-block rules for every program in the build and for the game, with one UAC prompt, (5) launches only when those rules exist, inside a Windows job object. Each build version has a separate folder, saves and settings. Data lives in `%LOCALAPPDATA%\NovaForge` plus a user-chosen storage folder. NovaForge's own updates are ECDSA-signed, with automatic rollback if the new version fails to start. No accounts, no telemetry. Limits: a matching hash proves the file is the publisher's, not that it's safe; the firewall blocks only outbound network access, not file access; NovaForge isn't code-signed yet. Downloads and issues: https://github.com/loganathan087/NovaForge-Releases
