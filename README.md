@@ -24,7 +24,7 @@ The ZIP contains `NovaForge.exe`, this README, the release notes, `SHA256SUMS.tx
 ## First start
 
 1. Open `NovaForge.exe`.
-2. NovaForge isn't code-signed yet, so Windows SmartScreen may show **Windows protected your PC**. Choose **More info**, then **Run anyway**. Only do this for a copy you downloaded from the official releases page.
+2. NovaForge isn't code-signed yet, so Windows SmartScreen may show **Windows protected your PC**. Choose **More info**, then **Run anyway**. Only do this for a copy you downloaded from the official releases page. Windows checks a new file before it starts, so the first open can take longer. Open it once and wait.
 3. Follow the setup:
    - Choose the folder with your game files and confirm you're allowed to use them.
    - Check the graphics card NovaForge picked.
@@ -123,7 +123,7 @@ Sometimes a build's source is removed, for example after a DMCA notice. When an 
 - Copies you already installed keep working, along with their saves.
 - If the publisher moves to a new home of their own, NovaForge follows it there in an update.
 
-Example: in December 2026 the GitHub copies of VODKA and VODKA RDNA were taken down. VODKA now comes from its publisher's own server, `git.vodka.build`. VODKA RDNA has no new home, so it is Info only.
+Example: in December 2026 the GitHub copies of VODKA and VODKA RDNA were taken down. VODKA RDNA's publisher moved to `git.gtahub.st`, so NovaForge downloads it from there. VODKA's own site stopped answering, so VODKA is Info only.
 
 ## Problems
 
