@@ -69,7 +69,7 @@ Each installed build has its own page with these tabs:
 - **Graphics:** the same settings as the build's in-game F10 menu. A change in either place shows up in the other.
 - **Shaders:** prepare shaders before you play, on builds that support it.
 - **Dependencies:** the runtime files and their checks.
-- **Versions:** install any listed version, or switch between installed ones.
+- **Versions:** read what changed in each version, install any listed one, or switch between installed ones.
 - **Saves:** copy saves between builds and versions. NovaForge backs up first, so the last change can be undone.
 - **Network:** the firewall rules for this build.
 - **Known issues:** problems reported for this build.
@@ -127,8 +127,8 @@ If you moved the folder yourself, choose **Find folder** in the same place and p
 
 ## Updates
 
-- **Builds.** NovaForge checks for new versions when it starts and every two hours while it's open. A new version of an installed build shows at the top of the window and under the bell. The update replaces the old version and keeps your saves, settings and shader caches. Saves are backed up first. A version that can't be downloaded again is never replaced. To keep every version, choose **Keep both** in **Settings › Updates**.
-- **NovaForge.** NovaForge checks the official releases page for a newer version. It installs an update only when the update is signed with NovaForge's release key and the new program matches the published SHA-256. If the new version doesn't start, NovaForge puts the previous version back and starts that instead.
+- **Builds.** NovaForge checks for new versions when it starts and every two hours while it's open. A new version of an installed build shows at the top of the window and under the bell. If several updates wait, drag the card to see the next one. The update replaces the old version and keeps your saves, settings and shader caches. Saves are backed up first. A version that can't be downloaded again is never replaced. To keep every version, choose **Keep both** in **Settings › Updates**.
+- **NovaForge.** NovaForge checks the official releases page for a newer version. A dot on **Settings** shows that one is waiting, and **Settings › Updates** lists what's new. It installs an update only when the update is signed with NovaForge's release key and the new program matches the published SHA-256. If the new version doesn't start, NovaForge puts the previous version back and starts that instead.
 
 ## When a build is taken down
 
