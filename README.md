@@ -137,7 +137,9 @@ Sometimes a build's source is removed, for example after a DMCA notice. When an 
 - Copies you already installed keep working, along with their saves.
 - If the publisher moves to a new home of their own, NovaForge follows it there in an update.
 
-Example: in December 2026 the GitHub copies of VODKA and VODKA RDNA were taken down. VODKA RDNA's publisher moved to `git.gtahub.st`, so NovaForge downloads it from there. VODKA's own site stopped answering, so VODKA is Info only.
+Example: in December 2026 the GitHub copies of VODKA and VODKA RDNA were taken down. VODKA RDNA's publisher moved to `git.gtahub.st`, so NovaForge downloads it from there. VODKA's own site stopped answering, so VODKA is Info only. Another publisher carries on from its last version as Vodka Continued, which NovaForge offers as its own build.
+
+Beware of fake copies of builds. Vodka Continued's publisher warns of a fake website whose download steals passwords. NovaForge downloads each build only from the address of its publisher.
 
 ## Problems
 
