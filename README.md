@@ -10,7 +10,7 @@ NovaForge isn't made by or connected to Rockstar Games or Take-Two, or to the pu
 
 - Windows 10 or 11, 64-bit.
 - The Microsoft Edge WebView2 Runtime. It comes with Windows 11 and current Windows 10. If NovaForge says it's missing, install the Evergreen Runtime from Microsoft: https://developer.microsoft.com/microsoft-edge/webview2/
-- A DirectX 12 graphics card with mesh shaders and at least 8 GB of video memory, with a current driver.
+- A DirectX 12 graphics card with mesh shaders and at least 8 GB of video memory, with a current driver. Some builds are made for one brand only. For example, Suspect Classic and Tequila (recompdev) need an NVIDIA card. NovaForge marks the builds that don't fit yours.
 - Your own Xbox Series X|S copy of GTA VI (version 1.0.2.1), as files on your PC.
 
 ## Download and check
@@ -49,6 +49,8 @@ Every build goes through the same five steps.
 3. **Add runtime files.** Many builds need extra files, such as Microsoft's DirectX 12 Agility SDK, SDL3 or upscaler libraries. NovaForge reads the publisher's list of these files but never runs the publisher's scripts or installers. It downloads each file from a fixed address and checks it against a SHA-256 built into NovaForge. Microsoft files must also carry Microsoft's signature.
 4. **Protect.** NovaForge adds Windows Firewall rules that block outbound internet access for every program in the build folder and for the game itself. Windows asks for your permission once. A short-lived helper adds the rules, then closes.
 5. **Play.** Before each start, NovaForge checks that the block rules still exist, then starts the build with your game files. The build runs inside a Windows job. When NovaForge closes the build, everything the build started closes with it. The job also stops the build from starting other programs, unless the build is known to need them.
+
+Some builds now also come with a newer engine, often called Native, that makes its game program on your PC. NovaForge doesn't set up that engine yet. It starts the build's older engine, often called Classic or Normal.
 
 An update replaces the version you play and keeps its saves, settings and shader caches. If you choose **Keep both** in **Settings › Updates**, each version gets its own folder, saves and settings, and you can switch between them on the build's **Versions** tab. You can also install any listed version there.
 
