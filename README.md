@@ -30,7 +30,8 @@ The ZIP contains `NovaForge.exe`, this README, the release notes, `SHA256SUMS.tx
    - Choose the folder with your game files and confirm you're allowed to use them.
    - Choose the drive and folder name for your builds, shader caches and saves. You can move the folder later.
    - Check the graphics card NovaForge picked.
-   - Install the build it recommends, or browse **Discover**.
+   - Choose Stable or Beta updates, whether updates replace the old version, and the console mode.
+   - Install the build it recommends, or browse **Discover**. A short tour then shows where things are.
 4. After an install, Windows asks for permission to add firewall rules that block the build's internet access. Choose **Yes**. NovaForge plays a build only when that block is in place.
 
 ### Coming from NovaForge 0.1.3
@@ -58,7 +59,7 @@ Some builds have a newer engine, often called Native, that makes its game progra
 | Build | How it works |
 | --- | --- |
 | **larp-more-better 0.9 and later** | Needs a setup before you can play. It also makes about 65 GB of texture files, on a drive you choose. |
-| **Clancy 3.0 and later** | Plays with its Normal engine. You can set up **Native** on the build's page and switch at any time. |
+| **Clancy 3.0 and later** | Plays with its Normal engine. You can set up **Native** with the **Engine** shortcut on the build's page, and switch at any time. |
 | **Suspect Native** | Makes its game program by itself at its first start. |
 
 For larp-more-better and Clancy, NovaForge runs the publisher's own setup tools. It adds the firewall block for the tools and for the game program they make before it starts them. You can stop a setup and carry on later. A new version of larp-more-better is set up beside the one you play, which stays until the new one has started properly.
@@ -78,9 +79,10 @@ An update replaces the version you play and keeps its saves, settings and shader
 | **Downloads** | Installs in progress, with speed and time left, plus recent results. |
 | **Issues** | Known problems from each build's public tracker, kept up to date. |
 | **Benchmarks** | PortWatch Lab community results by build and card. |
-| **Settings** | Graphics card, storage folder, cleaning up old builds, updates and other preferences. |
+| **Settings** | All preferences on one page: graphics card, storage folder, cleaning up old builds, updates and other preferences. |
 
-Each installed build has its own page with these tabs:
+Each installed build has its own page with a large picture, **Play**, and shortcuts you can choose and reorder. Pull up **Details** at the bottom, or press it, for these tabs:
+- **Overview:** launch checks, facts about the build, and the setup of builds that need one.
 - **Graphics:** the same settings as the build's in-game F10 menu. A change in either place shows up in the other.
 - **Shaders:** prepare shaders before you play, on builds that support it.
 - **Dependencies:** the runtime files and their checks.
@@ -89,6 +91,8 @@ Each installed build has its own page with these tabs:
 - **Network:** the firewall rules for this build.
 - **Known issues:** problems reported for this build.
 - **Advanced:** launch options.
+
+The pictures are Rockstar Games' official screenshots, a different one for each build. Until they are downloaded, NovaForge shows three drawn city pictures in turn.
 
 Press **Ctrl+K** anywhere to search builds and screens. Short messages and running downloads show in the island at the top of the window.
 
@@ -115,6 +119,7 @@ NovaForge has no accounts, no ads and no telemetry. It connects only to these:
 - the publishers' release pages, on GitHub or the publisher's own server, to list releases and download packages;
 - fixed addresses for runtime files: Microsoft's NuGet server and the files published on GitHub by AMD, NVIDIA, Intel and SDL;
 - PortWatch Lab, for community results;
+- Rockstar Games' media server, once, for the official GTA VI screenshots shown behind the builds (116 MB). They are not part of NovaForge;
 - each build's public issue tracker, for the Issues page;
 - the NovaForge releases page, for NovaForge's own updates.
 
