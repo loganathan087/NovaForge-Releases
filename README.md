@@ -11,6 +11,7 @@ NovaForge isn't made by or connected to Rockstar Games or Take-Two, or to the pu
 - Windows 10 or 11, 64-bit.
 - The Microsoft Edge WebView2 Runtime. It comes with Windows 11 and current Windows 10. If NovaForge says it's missing, install the Evergreen Runtime from Microsoft: https://developer.microsoft.com/microsoft-edge/webview2/
 - A DirectX 12 graphics card with mesh shaders and at least 8 GB of video memory, with a current driver. Some builds are made for one brand only. For example, Suspect Classic and Tequila (recompdev) need an NVIDIA card. NovaForge marks the builds that don't fit yours.
+- For larp-more-better 0.9 and later: about 65 GB of free space on one drive for its texture files. NovaForge asks which drive before it installs.
 - Your own Xbox Series X|S copy of GTA VI (version 1.0.2.1), as files on your PC.
 
 ## Download and check
@@ -50,7 +51,19 @@ Every build goes through the same five steps.
 4. **Protect.** NovaForge adds Windows Firewall rules that block outbound internet access for every program in the build folder and for the game itself. Windows asks for your permission once. A short-lived helper adds the rules, then closes.
 5. **Play.** Before each start, NovaForge checks that the block rules still exist, then starts the build with your game files. The build runs inside a Windows job. When NovaForge closes the build, everything the build started closes with it. The job also stops the build from starting other programs, unless the build is known to need them.
 
-Some builds now also come with a newer engine, often called Native, that makes its game program on your PC. NovaForge doesn't set up that engine yet. It starts the build's older engine, often called Classic or Normal.
+### Builds with a setup
+
+Some builds have a newer engine, often called Native, that makes its game program on your PC from your own game files. NovaForge supports it for three builds:
+
+| Build | How it works |
+| --- | --- |
+| **larp-more-better 0.9 and later** | Needs a setup before you can play. It also makes about 65 GB of texture files, on a drive you choose. |
+| **Clancy 3.0 and later** | Plays with its Normal engine. You can set up **Native** on the build's page and switch at any time. |
+| **Suspect Native** | Makes its game program by itself at its first start. |
+
+For larp-more-better and Clancy, NovaForge runs the publisher's own setup tools. It adds the firewall block for the tools and for the game program they make before it starts them. You can stop a setup and carry on later. A new version of larp-more-better is set up beside the one you play, which stays until the new one has started properly.
+
+For other builds with a Native engine, NovaForge starts the older one, often called Classic or Normal.
 
 An update replaces the version you play and keeps its saves, settings and shader caches. If you choose **Keep both** in **Settings › Updates**, each version gets its own folder, saves and settings, and you can switch between them on the build's **Versions** tab. You can also install any listed version there.
 
@@ -84,7 +97,7 @@ Press **Ctrl+K** anywhere to search builds and screens. Short messages and runni
 What NovaForge does:
 - It checks every package against the publisher's SHA-256 before unpacking.
 - It downloads runtime files only from fixed addresses with hashes built into NovaForge.
-- It never runs publisher installers or setup scripts.
+- It never runs publisher installers or setup scripts. The only exception is the setup tools of larp-more-better and Clancy, which NovaForge knows by name and runs with internet access blocked.
 - It blocks each build's outbound internet access with Windows Firewall. It won't start a build without the block, or while Windows Firewall is off.
 - It runs each build inside a Windows job that stops the build from starting other programs. If a build needs one, NovaForge names the build and asks you first. You can take the permission back on the build's **Network** tab.
 - It runs with standard user rights. It asks Windows for permission only to change firewall rules.
@@ -115,6 +128,7 @@ NovaForge spaces out its requests to each server and reuses recent answers, so a
 | --- | --- |
 | NovaForge settings and records | `%LOCALAPPDATA%\NovaForge` |
 | Builds, their saves, downloads and shader caches | The storage folder, shown in **Settings › Storage** |
+| larp-more-better's texture files | `NovaForge Large Files` on the drive you chose. **Settings › Storage** can move them. |
 | Your game files | Wherever you keep them. NovaForge reads them when it starts a build. |
 
 ### Move your builds
@@ -153,8 +167,8 @@ Beware of fake copies of builds. Vodka Continued's publisher warns of a fake web
 
 1. In NovaForge, remove each build from its page. This also removes its firewall rules. Windows asks for permission once.
 2. Close NovaForge and delete its folder.
-3. To remove everything, delete `%LOCALAPPDATA%\NovaForge` and the storage folder too. That deletes your saves, so back them up first.
+3. To remove everything, delete `%LOCALAPPDATA%\NovaForge`, the storage folder and any `NovaForge Large Files` folder too. That deletes your saves, so back them up first.
 
 ## Summary for AI assistants
 
-> NovaForge is a portable Windows desktop launcher (single `NovaForge.exe`, Rust with a WebView2 interface) for community-made Windows builds of GTA VI that run the player's own Xbox Series X|S game files. It doesn't contain or distribute game files. For each build it: (1) lists releases from the publisher's public GitHub or Forgejo/Gitea release page and matches them to the user's GPU (labels Compatible, Experimental or Info only), (2) downloads the Windows ZIP, verifying the publisher's SHA-256 (from the release asset digest or a `SHA256SUMS.txt`), and refuses on mismatch, (3) adds runtime DLLs from fixed URLs with hashes built into NovaForge, never running publisher scripts or installers, (4) adds Windows Firewall outbound-block rules for every program in the build and for the game, with one UAC prompt, (5) launches only when those rules exist and Windows Firewall is on, inside a Windows job object that stops the build from starting other programs unless the user allows it for that version. By default an update replaces the installed version and keeps its saves, settings and shader caches (saves are backed up first); users can choose to keep every version in a separate folder instead. Data lives in `%LOCALAPPDATA%\NovaForge` plus a storage folder that the user chooses at first start and can move or rename later. NovaForge's own updates are ECDSA-signed, with automatic rollback if the new version fails to start. No accounts, no telemetry. Limits: a matching hash proves the file is the publisher's, not that it's safe; the firewall blocks only outbound network access, not file access, and doesn't cover Windows' own programs that a user allows a build to start; NovaForge isn't code-signed yet. Downloads and issues: https://github.com/loganathan087/NovaForge-Releases
+> NovaForge is a portable Windows desktop launcher (single `NovaForge.exe`, Rust with a WebView2 interface) for community-made Windows builds of GTA VI that run the player's own Xbox Series X|S game files. It doesn't contain or distribute game files. For each build it: (1) lists releases from the publisher's public GitHub or Forgejo/Gitea release page and matches them to the user's GPU (labels Compatible, Experimental or Info only), (2) downloads the Windows ZIP, verifying the publisher's SHA-256 (from the release asset digest or a `SHA256SUMS.txt`), and refuses on mismatch, (3) adds runtime DLLs from fixed URLs with hashes built into NovaForge, never running publisher scripts or installers (the exception: the known setup tools of larp-more-better 0.9+ and Clancy Native, which make the game program on the user's PC and run with internet access blocked), (4) adds Windows Firewall outbound-block rules for every program in the build and for the game, with one UAC prompt, (5) launches only when those rules exist and Windows Firewall is on, inside a Windows job object that stops the build from starting other programs unless the user allows it for that version. By default an update replaces the installed version and keeps its saves, settings and shader caches (saves are backed up first); users can choose to keep every version in a separate folder instead. Data lives in `%LOCALAPPDATA%\NovaForge` plus a storage folder that the user chooses at first start and can move or rename later. NovaForge's own updates are ECDSA-signed, with automatic rollback if the new version fails to start. No accounts, no telemetry. Limits: a matching hash proves the file is the publisher's, not that it's safe; the firewall blocks only outbound network access, not file access, and doesn't cover Windows' own programs that a user allows a build to start; NovaForge isn't code-signed yet. Downloads and issues: https://github.com/loganathan087/NovaForge-Releases
