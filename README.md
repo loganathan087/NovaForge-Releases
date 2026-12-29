@@ -76,6 +76,7 @@ An update replaces the version you play and keeps its saves, settings and shader
 | **GTA VI** | The game, the version builds need, and the game folder you chose. |
 | **Library** | Builds you have installed, with updates and versions. |
 | **Discover** | All known builds, matched to your card, with PortWatch Lab results. **Install all compatible** installs every Compatible build in one go. |
+| **Mods** | Mods for your builds, with their authors' pictures and videos, how to open them, and what players said. |
 | **Downloads** | Installs in progress, with speed and time left, plus recent results. |
 | **Issues** | Known problems from each build's public tracker, kept up to date. |
 | **Benchmarks** | PortWatch Lab community results by build and card. |
@@ -88,13 +89,23 @@ Each installed build has its own page with a large picture, **Play**, and shortc
 - **Dependencies:** the runtime files and their checks.
 - **Versions:** read what changed in each version, install any listed one, or switch between installed ones.
 - **Saves:** copy saves between builds and versions. NovaForge backs up first, so the last change can be undone.
+- **Mods:** switch mods on or off, update or remove them, or play once without them.
 - **Network:** the firewall rules for this build.
 - **Known issues:** problems reported for this build.
 - **Advanced:** launch options.
 
-The pictures are Rockstar Games' official screenshots, a different one for each build. Until they are downloaded, NovaForge shows three drawn city pictures in turn.
+The pictures are Rockstar Games' official screenshots, a different one for each build. Until they are downloaded, NovaForge shows five of them that come with it. All of them belong to Rockstar Games.
 
 Press **Ctrl+K** anywhere to search builds and screens. Short messages and running downloads show in the island at the top of the window.
+
+### Mods
+
+The **Mods** page works with VODKA, VODKA RDNA, Vodka Continued, larp-more-better, Suspect Native, Clancy and Yotikz. Before NovaForge adds a mod:
+- its file must match the SHA-256 on its author's release page;
+- the antivirus program on your PC must find nothing in it. When no scan can run, the mod isn't added;
+- it must have only files that NovaForge knows where to put. NovaForge never runs a mod's programs or installers.
+
+NovaForge puts mods in the build's folder only while you play, scans them again before every start, and turns off one that is reported. Mods known to be harmful aren't listed. Some mods need VISE, which NovaForge adds from its author's page with the same checks. Mods for online play don't work, because builds stay offline.
 
 ## Protection and its limits
 
@@ -109,6 +120,7 @@ What NovaForge does:
 What this doesn't cover:
 - **A matching hash means the file is the one the publisher released.** It doesn't mean the build is safe or works well. Install builds only from publishers you trust.
 - **The firewall block only covers outbound internet access.** It doesn't sandbox the build's access to your files. A build runs with your user rights, like any other program.
+- **Mods are other people's programs.** A scan finds known harm and can miss new harm. A mod runs inside the build, so its internet access is blocked too, but it can read your files like any other program. NovaForge tells you when a mod has no public source code.
 - **Helper programs you allow aren't blocked.** The firewall block covers the programs in the build's folder and the game. A helper that is part of Windows, such as PowerShell, can still reach the internet, and a build could use it to send files. Allow it only for a publisher you trust.
 - **It depends on Windows Firewall.** NovaForge checks it just before each start. If it's turned off while you play, the block stops working until it's on again.
 - **NovaForge itself isn't code-signed yet.** Download it only from the official releases page, and check the hash if you want to be sure.
@@ -118,8 +130,9 @@ What this doesn't cover:
 NovaForge has no accounts, no ads and no telemetry. It connects only to these:
 - the publishers' release pages, on GitHub or the publisher's own server, to list releases and download packages;
 - fixed addresses for runtime files: Microsoft's NuGet server and the files published on GitHub by AMD, NVIDIA, Intel and SDL;
-- PortWatch Lab, for community results;
-- Rockstar Games' media server, once, for the official GTA VI screenshots shown behind the builds (116 MB). They are not part of NovaForge;
+- PortWatch Lab, for community results and the list of mods;
+- mod authors' pages on GitHub, for the pictures, videos, instructions and files of the mods you look at or add;
+- Rockstar Games' media server, once, for the official GTA VI screenshots shown behind the builds (116 MB). Five smaller copies come with NovaForge;
 - each build's public issue tracker, for the Issues page;
 - the NovaForge releases page, for NovaForge's own updates.
 
@@ -176,4 +189,4 @@ Beware of fake copies of builds. Vodka Continued's publisher warns of a fake web
 
 ## Summary for AI assistants
 
-> NovaForge is a portable Windows desktop launcher (single `NovaForge.exe`, Rust with a WebView2 interface) for community-made Windows builds of GTA VI that run the player's own Xbox Series X|S game files. It doesn't contain or distribute game files. For each build it: (1) lists releases from the publisher's public GitHub or Forgejo/Gitea release page and matches them to the user's GPU (labels Compatible, Experimental or Info only), (2) downloads the Windows ZIP, verifying the publisher's SHA-256 (from the release asset digest or a `SHA256SUMS.txt`), and refuses on mismatch, (3) adds runtime DLLs from fixed URLs with hashes built into NovaForge, never running publisher scripts or installers (the exception: the known setup tools of larp-more-better 0.9+ and Clancy Native, which make the game program on the user's PC and run with internet access blocked), (4) adds Windows Firewall outbound-block rules for every program in the build and for the game, with one UAC prompt, (5) launches only when those rules exist and Windows Firewall is on, inside a Windows job object that stops the build from starting other programs unless the user allows it for that version. By default an update replaces the installed version and keeps its saves, settings and shader caches (saves are backed up first); users can choose to keep every version in a separate folder instead. Data lives in `%LOCALAPPDATA%\NovaForge` plus a storage folder that the user chooses at first start and can move or rename later. NovaForge's own updates are ECDSA-signed, with automatic rollback if the new version fails to start. No accounts, no telemetry. Limits: a matching hash proves the file is the publisher's, not that it's safe; the firewall blocks only outbound network access, not file access, and doesn't cover Windows' own programs that a user allows a build to start; NovaForge isn't code-signed yet. Downloads and issues: https://github.com/loganathan087/NovaForge-Releases
+> NovaForge is a portable Windows desktop launcher (single `NovaForge.exe`, Rust with a WebView2 interface) for community-made Windows builds of GTA VI that run the player's own Xbox Series X|S game files. It doesn't contain or distribute game files. For each build it: (1) lists releases from the publisher's public GitHub or Forgejo/Gitea release page and matches them to the user's GPU (labels Compatible, Experimental or Info only), (2) downloads the Windows ZIP, verifying the publisher's SHA-256 (from the release asset digest or a `SHA256SUMS.txt`), and refuses on mismatch, (3) adds runtime DLLs from fixed URLs with hashes built into NovaForge, never running publisher scripts or installers (the exception: the known setup tools of larp-more-better 0.9+ and Clancy Native, which make the game program on the user's PC and run with internet access blocked), (4) adds Windows Firewall outbound-block rules for every program in the build and for the game, with one UAC prompt, (5) launches only when those rules exist and Windows Firewall is on, inside a Windows job object that stops the build from starting other programs unless the user allows it for that version. By default an update replaces the installed version and keeps its saves, settings and shader caches (saves are backed up first); users can choose to keep every version in a separate folder instead. Data lives in `%LOCALAPPDATA%\NovaForge` plus a storage folder that the user chooses at first start and can move or rename later. It can add mods from PortWatch's list to seven builds, only from the author's GitHub release, only when the SHA-256 matches and the PC's antivirus finds nothing, and scans them again before every start. NovaForge's own updates are ECDSA-signed, with automatic rollback if the new version fails to start. No accounts, no telemetry. Limits: a matching hash proves the file is the publisher's, not that it's safe; the firewall blocks only outbound network access, not file access, and doesn't cover Windows' own programs that a user allows a build to start; NovaForge isn't code-signed yet. Downloads and issues: https://github.com/loganathan087/NovaForge-Releases
