@@ -141,7 +141,7 @@ NovaForge has no accounts, no ads and no telemetry. It connects only to these:
 
 NovaForge's window uses Microsoft's WebView2, a part of Microsoft Edge. WebView2 makes its own connections to Microsoft, for example to update its components. NovaForge doesn't control or use them.
 
-NovaForge spaces out its requests to each server and reuses recent answers, so a server's request limit is rarely reached. YouTube and Discord open in your browser only when you click their links.
+NovaForge spaces out its requests to each server and reuses recent answers, so a server's request limit is rarely reached. The versions of all mods come in one file, which a public job in this repository updates every three hours. YouTube and Discord open in your browser only when you click their links.
 
 ## Your files
 
