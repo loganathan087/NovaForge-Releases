@@ -132,7 +132,7 @@ What this doesn't cover:
 
 NovaForge has no accounts, no ads and no telemetry. It connects only to these:
 - the publishers' release pages, on GitHub or the publisher's own server, to list releases and download packages;
-- fixed addresses for runtime files: Microsoft's NuGet server and the files published on GitHub by AMD, NVIDIA, Intel and SDL;
+- fixed addresses for runtime files: Microsoft's NuGet server and the files published on GitHub by AMD, NVIDIA, Intel and SDL. Builds you already have get a missing Intel XeSS file set once, after NovaForge starts (73 MB for all of them);
 - PortWatch Lab, for community results and the list of mods;
 - mod authors' pages on GitHub, for the pictures, videos, instructions and files of the mods you look at or add;
 - Rockstar Games' media server, once, for the official GTA VI screenshots shown behind the builds (116 MB). Five smaller copies come with NovaForge;
