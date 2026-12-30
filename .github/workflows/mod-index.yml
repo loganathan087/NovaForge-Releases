@@ -1,0 +1,42 @@
+name: Mod index
+
+# Every three hours, collects the public releases of the listed mods into
+# mods-index.json on the mod-index branch, which NovaForge reads. It uses no
+# outside actions and no secrets, only the token GitHub gives each run.
+
+on:
+  schedule:
+    - cron: '23 */3 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: mod-index
+  cancel-in-progress: false
+
+jobs:
+  index:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+    steps:
+      - name: Collect
+        run: |
+          set -euo pipefail
+          git clone -q --depth 1 --branch main "https://github.com/${GITHUB_REPOSITORY}.git" source
+          mkdir site
+          node source/.github/mod-index.mjs site/mods-index.json
+      - name: Publish
+        run: |
+          set -euo pipefail
+          cd site
+          git init -q -b mod-index
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add mods-index.json
+          git commit -q -m "Mod index $(date -u +%FT%TZ)"
+          git push -q --force "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" mod-index
