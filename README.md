@@ -105,12 +105,15 @@ The **Mods** page works with VODKA, VODKA RDNA, Vodka Continued, larp-more-bette
 - the antivirus program on your PC must find nothing in it. When no scan can run, the mod isn't added;
 - it must have only files that NovaForge knows where to put. NovaForge never runs a mod's programs or installers.
 
+When a release has several files, NovaForge asks which one you want. You can also choose an older version, with the same checks. When NovaForge can't add a mod, its page says why and links to its author.
+
 NovaForge puts mods in the build's folder only while you play, scans them again before every start, and turns off one that is reported. Mods known to be harmful aren't listed. Some mods need VISE, which NovaForge adds from its author's page with the same checks. Mods for online play don't work, because builds stay offline.
 
 ## Protection and its limits
 
 What NovaForge does:
 - It checks every package against the publisher's SHA-256 before unpacking.
+- It lets the antivirus program on your PC check a build before installing it, and installs nothing when something is reported. Without a working antivirus program, only the SHA-256 is checked.
 - It downloads runtime files only from fixed addresses with hashes built into NovaForge.
 - It never runs publisher installers or setup scripts. The only exception is the setup tools of larp-more-better and Clancy, which NovaForge knows by name and runs with internet access blocked.
 - It blocks each build's outbound internet access with Windows Firewall. It won't start a build without the block, or while Windows Firewall is off.
