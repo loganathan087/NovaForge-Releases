@@ -43,8 +43,9 @@ The ZIP contains `NovaForge.exe`, this README, the release notes, `SHA256SUMS.tx
 
 Every build goes through the same five steps.
 
-1. **Find.** NovaForge reads each publisher's public release page and lists their releases. It compares your graphics card and video memory with what the publisher says the build supports, and adds community results from PortWatch Lab where there are any. Each build gets one label:
-   - **Compatible:** the publisher supports your card.
+1. **Find.** NovaForge reads each publisher's public release page and lists their releases. It compares your graphics card and video memory with what the publisher says the build supports, and with what players report to PortWatch Lab. The labels follow new reports by themselves. A build that PortWatch lists as retired is never Recommended. Each build gets one label:
+   - **Recommended:** the publisher recommends it for your card, or at least 20 reports from players with your brand of card show that it runs well: 30 FPS or more, and few crashes.
+   - **Compatible:** the publisher supports your card, or players with your brand of card run it.
    - **Experimental:** it may run on your card, but the publisher doesn't list it.
    - **Info only:** NovaForge can't install it, and the card explains why. For example, the build is published only as an installer, is for Linux, or was taken down.
 2. **Install.** NovaForge downloads the build's Windows package and checks it against the SHA-256 published with the release. If they differ, it deletes the file and installs nothing. An interrupted or slow download carries on where it stopped. Each build is unpacked into its own folder.
@@ -84,7 +85,7 @@ An update replaces the version you play and keeps its saves, settings and shader
 
 Each installed build has its own page with a large picture, **Play**, and shortcuts you can choose and reorder. Pull up **Details** at the bottom, or press it, for these tabs:
 - **Overview:** launch checks, facts about the build, and the setup of builds that need one.
-- **Graphics:** the same settings as the build's in-game F10 menu. A change in either place shows up in the other.
+- **Graphics:** the same settings as the build's in-game menu (F10, or F1 in Mandy). A change in either place shows up in the other.
 - **Shaders:** prepare shaders before you play, on builds that support it.
 - **Dependencies:** the runtime files and their checks.
 - **Versions:** read what changed in each version, install any listed one, or switch between installed ones.
@@ -100,7 +101,7 @@ Press **Ctrl+K** anywhere to search builds and screens. Short messages and runni
 
 ### Mods
 
-The **Mods** page works with VODKA, VODKA RDNA, Vodka Continued, larp-more-better, Suspect Native, Clancy and Yotikz. Before NovaForge adds a mod:
+The **Mods** page works with VODKA, VODKA RDNA, Vodka Continued, larp-more-better, Suspect Native, Clancy, Mandy and Yotikz. Before NovaForge adds a mod:
 - its file must match the SHA-256 on its author's release page;
 - the antivirus program on your PC must find nothing in it. When no scan can run, the mod isn't added;
 - it must have only files that NovaForge knows where to put. NovaForge never runs a mod's programs or installers.
