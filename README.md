@@ -86,7 +86,7 @@ An update replaces the version you play and keeps its saves, settings and shader
 
 Each installed build has its own page with a large picture, **Play**, and shortcuts you can choose and reorder. Pull up **Details** at the bottom, or press it, for these tabs:
 - **Overview:** launch checks, facts about the build, and the setup of builds that need one.
-- **Graphics:** the same settings as the build's in-game menu (F10, or F1 in Mandy). A change in either place shows up in the other.
+- **Graphics:** the same settings as the build's in-game menu (F10, or F1 in Mandy; WingVIn has them in its pause menu only). A change in either place shows up in the other.
 - **Shaders:** prepare shaders before you play, on builds that support it.
 - **Dependencies:** the runtime files and their checks.
 - **Versions:** read what changed in each version, install any listed one, or switch between installed ones.
@@ -109,7 +109,7 @@ The **Mods** page works with VODKA, VODKA RDNA, Vodka Continued, larp-more-bette
 
 When a release has several files, NovaForge asks which one you want. You can also choose an older version, with the same checks. When NovaForge can't add a mod, its page says why and links to its author.
 
-NovaForge puts mods in the build's folder only while you play, scans them again before every start, and turns off one that is reported. Mods known to be harmful aren't listed. Some mods need VISE, which NovaForge adds from its author's page with the same checks. Mods for online play don't work, because builds stay offline.
+NovaForge puts mods in the build's folder only while you play, scans them again before every start, and turns off one that is reported. Mods known to be harmful aren't listed. Some mods need VISE, which NovaForge adds from its author's page with the same checks and keeps up to date. Mods for online play don't work, because builds stay offline.
 
 ## Protection and its limits
 
@@ -152,7 +152,7 @@ NovaForge spaces out its requests to each server and reuses recent answers, so a
 | NovaForge settings and records | `%LOCALAPPDATA%\NovaForge` |
 | Builds, their saves, downloads and shader caches | The storage folder, shown in **Settings › Storage** |
 | larp-more-better's texture files | `NovaForge Large Files` on the drive you chose. **Settings › Storage** can move them. |
-| Textures that Mandy and Coroq keep while you play | With the build's shader cache, or in `NovaForge Large Files` on a drive you choose in **Settings › Storage** |
+| Textures that Mandy, Coroq and VIctory Bogdy keep while you play | With the build's shader cache, or in `NovaForge Large Files` on a drive you choose in **Settings › Storage** |
 | Your game files | Wherever you keep them. NovaForge reads them when it starts a build. |
 
 ### Move your builds
