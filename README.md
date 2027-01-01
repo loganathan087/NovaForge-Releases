@@ -55,12 +55,13 @@ Every build goes through the same five steps.
 
 ### Builds with a setup
 
-Some builds have a newer engine, often called Native, that makes its game program on your PC from your own game files. NovaForge supports it for three builds:
+Some builds have a newer engine, often called Native, that makes its game program on your PC from your own game files. NovaForge supports it for four builds:
 
 | Build | How it works |
 | --- | --- |
 | **larp-more-better 0.9 and later** | Needs a setup before you can play. It also makes about 65 GB of texture files, on a drive you choose. |
-| **Clancy 3.0 and later** | Plays with its Normal engine. You can set up **Native** with the **Engine** shortcut on the build's page, and switch at any time. |
+| **Clancy 3.0 and later** | Plays with its Normal engine. You can set up **Native** with the switch under **Play**, and change back at any time. |
+| **Mandy** | Plays with its Stable engine. The switch under **Play** changes to **Native**, which prepares itself at its first start. It can slow down a lot when a card with 8 GB runs out of memory. |
 | **Suspect Native** | Makes its game program by itself at its first start. |
 
 For larp-more-better and Clancy, NovaForge runs the publisher's own setup tools. It adds the firewall block for the tools and for the game program they make before it starts them. You can stop a setup and carry on later. A new version of larp-more-better is set up beside the one you play, which stays until the new one has started properly.
@@ -151,6 +152,7 @@ NovaForge spaces out its requests to each server and reuses recent answers, so a
 | NovaForge settings and records | `%LOCALAPPDATA%\NovaForge` |
 | Builds, their saves, downloads and shader caches | The storage folder, shown in **Settings › Storage** |
 | larp-more-better's texture files | `NovaForge Large Files` on the drive you chose. **Settings › Storage** can move them. |
+| Textures that Mandy and Coroq keep while you play | With the build's shader cache, or in `NovaForge Large Files` on a drive you choose in **Settings › Storage** |
 | Your game files | Wherever you keep them. NovaForge reads them when it starts a build. |
 
 ### Move your builds
